@@ -106,10 +106,11 @@ const Services = () => {
               transition={{ delay: i * 0.1, duration: 0.6 }}
             >
               <Tilt
+                tiltEnable={typeof window !== 'undefined' && window.innerWidth >= 768}
                 tiltMaxAngleX={6}
                 tiltMaxAngleY={6}
                 perspective={1000}
-                glareEnable={true}
+                glareEnable={typeof window !== 'undefined' && window.innerWidth >= 768}
                 glareMaxOpacity={0.08}
                 className="services__tilt"
               >

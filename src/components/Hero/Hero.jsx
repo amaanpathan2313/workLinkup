@@ -195,7 +195,7 @@ const Hero = () => {
                   <div className="hero__video-bar-fill" />
                 </div>
                 <div className="hero__video-overlay-text">
-                  <img src={logoImg} alt="ReelX Media Logo" className="hero__video-logo-img" />
+                  <img src={logoImg} alt="ReelX Media Logo" className="hero__video-logo-img" decoding="async" />
                 </div>
               </div>
 

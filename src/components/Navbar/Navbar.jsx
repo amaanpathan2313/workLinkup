@@ -37,7 +37,7 @@ const Navbar = () => {
       <div className="navbar__inner container">
         {/* Logo */}
         <a href="#hero" className="navbar__logo">
-          <img src={logoImg} alt="ReelX Media Logo" className="navbar__logo-img" />
+          <img src={logoImg} alt="ReelX Media Logo" className="navbar__logo-img" decoding="async" />
         </a>
 
         {/* Desktop Nav */}

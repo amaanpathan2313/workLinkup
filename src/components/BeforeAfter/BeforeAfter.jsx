@@ -6,73 +6,37 @@ import './BeforeAfter.css'
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'gkl3exsq'
 const getCloudinaryVideo = (publicId, version = '') =>
   `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/${version ? `v${version}/` : ''}${publicId}.mp4`
+const getCloudinaryPoster = (publicId, version = '') =>
+  `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/so_0,q_auto:eco,f_auto,w_480,c_limit/${version ? `v${version}/` : ''}${publicId}.jpg`
 
-const video1Before = getCloudinaryVideo('before_after_1.1', '1792927775')
-const video1After = getCloudinaryVideo('before_after_1.2', '1792927771')
-const video2Before = getCloudinaryVideo('before_after_2.1', '1792927775')
-const video2After = getCloudinaryVideo('before_after_2.2', '1792927772')
-const video3Before = getCloudinaryVideo('before_after_3.1', '1792927765')
-const video3After = getCloudinaryVideo('before_after_3.2', '1793518145')
+const makeBox = (id, clientTag, clientName, type, title, desc, publicId, version) => ({
+  id,
+  clientTag,
+  clientName,
+  type,
+  title,
+  desc,
+  videoUrl: getCloudinaryVideo(publicId, version),
+  posterUrl: getCloudinaryPoster(publicId, version),
+})
 
 const videoBoxes = [
-  {
-    id: 'client1-before',
-    clientTag: 'Client 1',
-    clientName: 'Resorts & Villas',
-    type: 'BEFORE',
-    title: 'Client 1 — Before ReelX',
-    desc: 'Unoptimized footage & low engagement',
-    videoUrl: video1Before,
-  },
-  {
-    id: 'client1-after',
-    clientTag: 'Client 1',
-    clientName: 'Resorts & Villas',
-    type: 'AFTER',
-    title: 'Client 1 — After ReelX',
-    desc: 'High-converting viral strategy (+450% Revenue)',
-    videoUrl: video1After,
-  },
-  {
-    id: 'client2-before',
-    clientTag: 'Client 2',
-    clientName: 'Real Estate Empire',
-    type: 'BEFORE',
-    title: 'Client 2 — Before ReelX',
-    desc: 'Static images & low video reach',
-    videoUrl: video2Before,
-  },
-  {
-    id: 'client2-after',
-    clientTag: 'Client 2',
-    clientName: 'Real Estate Empire',
-    type: 'AFTER',
-    title: 'Client 2 — After ReelX',
-    desc: 'Cinematic property walkthroughs (12x Leads)',
-    videoUrl: video2After,
-  },
-  {
-    id: 'client3-before',
-    clientTag: 'Client 3',
-    clientName: 'Health Care & Wellness',
-    type: 'BEFORE',
-    title: 'Client 3 — Before ReelX',
-    desc: 'High ad cost & poor conversion',
-    videoUrl: video3Before,
-  },
-  {
-    id: 'client3-after',
-    clientTag: 'Client 3',
-    clientName: 'Health Care & Wellness',
-    type: 'AFTER',
-    title: 'Client 3 — After ReelX',
-    desc: 'Problem-solving hook ads (18x ROI)',
-    videoUrl: video3After,
-  },
+  makeBox('client1-before', 'Client 1', 'Resorts & Villas', 'BEFORE', 'Client 1 — Before ReelX', 'Unoptimized footage & low engagement', 'before_after_1.1', '1792927775'),
+  makeBox('client1-after', 'Client 1', 'Resorts & Villas', 'AFTER', 'Client 1 — After ReelX', 'High-converting viral strategy (+450% Revenue)', 'before_after_1.2', '1792927771'),
+  makeBox('client2-before', 'Client 2', 'Real Estate Empire', 'BEFORE', 'Client 2 — Before ReelX', 'Static images & low video reach', 'before_after_2.1', '1792927775'),
+  makeBox('client2-after', 'Client 2', 'Real Estate Empire', 'AFTER', 'Client 2 — After ReelX', 'Cinematic property walkthroughs (12x Leads)', 'before_after_2.2', '1792927772'),
+  makeBox('client3-before', 'Client 3', 'Health Care & Wellness', 'BEFORE', 'Client 3 — Before ReelX', 'High ad cost & poor conversion', 'before_after_3.1', '1792927765'),
+  makeBox('client3-after', 'Client 3', 'Health Care & Wellness', 'AFTER', 'Client 3 — After ReelX', 'Problem-solving hook ads (18x ROI)', 'before_after_3.2', '1793518145'),
 ]
 
 const BeforeAfter = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [posterRef, posterInView] = useInView({ triggerOnce: true, rootMargin: '600px 0px' })
+
+  const setRefs = (node) => {
+    ref(node)
+    posterRef(node)
+  }
 
   const handleVideoPlay = (e) => {
     const currentVideo = e.target
@@ -84,7 +48,7 @@ const BeforeAfter = () => {
   }
 
   return (
-    <section className="before-after section" id="before-after" ref={ref}>
+    <section className="before-after section" id="before-after" ref={setRefs}>
       <div className="before-after__orb before-after__orb--1" />
       <div className="before-after__orb before-after__orb--2" />
 
@@ -133,11 +97,12 @@ const BeforeAfter = () => {
                   </div>
                   <video
                     src={box.videoUrl}
+                    poster={posterInView ? box.posterUrl : undefined}
                     controls
                     controlsList="nodownload noplaybackrate"
                     disablePictureInPicture
                     className="before-after__video"
-                    preload="metadata"
+                    preload="none"
                     playsInline
                     onPlay={handleVideoPlay}
                   />

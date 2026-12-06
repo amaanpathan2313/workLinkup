@@ -1,19 +1,22 @@
-import React, { useEffect } from 'react'
+import React, { Suspense, lazy, useEffect } from 'react'
 import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import Stats from './components/Stats/Stats'
-import BeforeAfter from './components/BeforeAfter/BeforeAfter'
-import PhotoResults from './components/PhotoResults/PhotoResults'
-import About from './components/About/About'
-import Services from './components/Services/Services'
-import HowWeWork from './components/HowWeWork/HowWeWork'
-import Results from './components/Results/Results'
-import Portfolio from './components/Portfolio/Portfolio'
-import Brands from './components/Brands/Brands'
-import Testimonials from './components/Testimonials/Testimonials'
-import CtaBanner from './components/CtaBanner/CtaBanner'
-import Footer from './components/Footer/Footer'
-import ParticleBackground from './components/ParticleBackground/ParticleBackground'
+
+// Lazy-load below-the-fold sections and desktop particle canvas to slash initial bundle & load time
+const ParticleBackground = lazy(() => import('./components/ParticleBackground/ParticleBackground'))
+const BeforeAfter = lazy(() => import('./components/BeforeAfter/BeforeAfter'))
+const PhotoResults = lazy(() => import('./components/PhotoResults/PhotoResults'))
+const Testimonials = lazy(() => import('./components/Testimonials/Testimonials'))
+const Portfolio = lazy(() => import('./components/Portfolio/Portfolio'))
+const Services = lazy(() => import('./components/Services/Services'))
+const HowWeWork = lazy(() => import('./components/HowWeWork/HowWeWork'))
+const Brands = lazy(() => import('./components/Brands/Brands'))
+const About = lazy(() => import('./components/About/About'))
+const CtaBanner = lazy(() => import('./components/CtaBanner/CtaBanner'))
+const Footer = lazy(() => import('./components/Footer/Footer'))
+
+const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768
 
 function App() {
   // Automatically pause any currently playing video when another video starts playing
@@ -39,23 +42,30 @@ function App() {
   return (
     <>
       <div className="noise-overlay" aria-hidden="true" />
-      <ParticleBackground />
+      {isDesktop && (
+        <Suspense fallback={null}>
+          <ParticleBackground />
+        </Suspense>
+      )}
       <Navbar />
       <main>
         <Hero />
         <Stats />
-        <BeforeAfter />
-        <PhotoResults />
-        <Testimonials />
-        <Portfolio />
-        <Services />
-        <HowWeWork />
-        {/* <Results /> */}
-        <Brands />
-        <About />
-        <CtaBanner />
+        <Suspense fallback={null}>
+          <BeforeAfter />
+          <PhotoResults />
+          <Testimonials />
+          <Portfolio />
+          <Services />
+          <HowWeWork />
+          <Brands />
+          <About />
+          <CtaBanner />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </>
   )
 }

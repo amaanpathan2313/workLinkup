@@ -7,7 +7,7 @@ const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'gkl3exsq'
 const getCloudinaryVideo = (publicId) =>
   `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/${publicId}.mp4`
 const getCloudinaryPoster = (publicId) =>
-  `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/so_0,q_auto,f_auto/${publicId}.jpg`
+  `https://res.cloudinary.com/${CLOUD_NAME}/video/upload/so_0,q_auto:eco,f_auto,w_480,c_limit/${publicId}.jpg`
 
 const categories = ['All', 'Resorts / Villas', 'Real Estate', 'Salon', 'Promotional Videos']
 
@@ -65,6 +65,12 @@ const Portfolio = () => {
   const [activeFilter, setActiveFilter] = useState('All')
   const [showAll, setShowAll] = useState(false)
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 })
+  const [posterRef, posterInView] = useInView({ triggerOnce: true, rootMargin: '600px 0px' })
+
+  const setRefs = (node) => {
+    ref(node)
+    posterRef(node)
+  }
 
   const filtered = activeFilter === 'All'
     ? portfolioItems
@@ -91,7 +97,7 @@ const Portfolio = () => {
   }
 
   return (
-    <section className="portfolio section" id="portfolio" ref={ref}>
+    <section className="portfolio section" id="portfolio" ref={setRefs}>
       <div className="portfolio__orb" />
 
       <div className="container">
@@ -150,7 +156,7 @@ const Portfolio = () => {
                   {item.videoUrl ? (
                     <video
                       src={item.videoUrl}
-                      poster={item.posterUrl}
+                      poster={posterInView ? item.posterUrl : undefined}
                       controls
                       controlsList="nodownload noplaybackrate"
                       disablePictureInPicture
