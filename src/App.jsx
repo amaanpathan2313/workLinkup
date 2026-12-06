@@ -3,17 +3,9 @@ import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import Stats from './components/Stats/Stats'
 
-// Lazy-load below-the-fold sections and desktop particle canvas to slash initial bundle & load time
+// Lazy-load desktop particle canvas, below-the-fold sections (and framer-motion), and footer
 const ParticleBackground = lazy(() => import('./components/ParticleBackground/ParticleBackground'))
-const BeforeAfter = lazy(() => import('./components/BeforeAfter/BeforeAfter'))
-const PhotoResults = lazy(() => import('./components/PhotoResults/PhotoResults'))
-const Testimonials = lazy(() => import('./components/Testimonials/Testimonials'))
-const Portfolio = lazy(() => import('./components/Portfolio/Portfolio'))
-const Services = lazy(() => import('./components/Services/Services'))
-const HowWeWork = lazy(() => import('./components/HowWeWork/HowWeWork'))
-const Brands = lazy(() => import('./components/Brands/Brands'))
-const About = lazy(() => import('./components/About/About'))
-const CtaBanner = lazy(() => import('./components/CtaBanner/CtaBanner'))
+const DeferredSections = lazy(() => import('./components/DeferredSections'))
 const Footer = lazy(() => import('./components/Footer/Footer'))
 
 const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768
@@ -52,15 +44,7 @@ function App() {
         <Hero />
         <Stats />
         <Suspense fallback={null}>
-          <BeforeAfter />
-          <PhotoResults />
-          <Testimonials />
-          <Portfolio />
-          <Services />
-          <HowWeWork />
-          <Brands />
-          <About />
-          <CtaBanner />
+          <DeferredSections />
         </Suspense>
       </main>
       <Suspense fallback={null}>

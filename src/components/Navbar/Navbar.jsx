@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import logoImg from '../../assets/logo-transparent.webp'
 import './Navbar.css'
 
@@ -14,8 +13,6 @@ const navLinks = [
 
 const whatsappUrl = `https://wa.me/917039469780?text=${encodeURIComponent('Hi, I want to book your consultation ')}`
 
-const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
-
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -23,17 +20,12 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
-    <motion.header
-      className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
-      initial={isMobile ? false : { y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={isMobile ? { duration: 0 } : { duration: 0.8, ease: 'easeOut' }}
-    >
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
         {/* Logo */}
         <a href="#hero" className="navbar__logo">
@@ -84,42 +76,31 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="navbar__mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {navLinks.map((link, i) => (
-              <motion.a
-                key={link.label}
-                href={link.href}
-                className="navbar__mobile-link"
-                initial={{ x: -20, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: i * 0.05 }}
-                onClick={() => { setMenuOpen(false); setActiveLink(link.label) }}
-              >
-                {link.label}
-              </motion.a>
-            ))}
+      {menuOpen && (
+        <div className="navbar__mobile-menu">
+          {navLinks.map((link) => (
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-              style={{ margin: '16px 20px' }}
-              onClick={() => setMenuOpen(false)}
+              key={link.label}
+              href={link.href}
+              className="navbar__mobile-link"
+              onClick={() => { setMenuOpen(false); setActiveLink(link.label) }}
             >
-              Get Started
+              {link.label}
             </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+          ))}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+            style={{ margin: '16px 20px' }}
+            onClick={() => setMenuOpen(false)}
+          >
+            Get Started
+          </a>
+        </div>
+      )}
+    </header>
   )
 }
 

@@ -1,7 +1,5 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React, { useEffect, useState } from 'react'
 import { useInView } from 'react-intersection-observer'
-import CountUp from 'react-countup'
 import './Stats.css'
 
 const stats = [
@@ -23,56 +21,76 @@ const stats = [
   },
 ]
 
+const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
+
+const AnimatedStatNumber = ({ target, suffix, active }) => {
+  const [value, setValue] = useState(isMobile ? target : 0)
+
+  useEffect(() => {
+    if (isMobile) {
+      setValue(target)
+      return
+    }
+    if (!active) return
+
+    let frameId
+    const duration = 900
+    const start = performance.now()
+
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setValue(Math.round(target * eased))
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick)
+      }
+    }
+
+    frameId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frameId)
+  }, [active, target])
+
+  return (
+    <span>
+      {value.toLocaleString('en-US')}
+      {suffix}
+    </span>
+  )
+}
+
 const Stats = () => {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.15 })
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const isReady = isMobile || inView
 
   return (
     <section className="stats section" id="stats">
       <div className="stats__orb" />
       <div className="container">
-        <motion.div
+        <div
           ref={ref}
-          className="stats__grid"
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          className={`stats__grid ${isReady ? 'stats__grid--visible' : ''}`}
         >
           {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
+            <div
+              key={stat.id}
               className="stats__card glass-card"
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              whileHover={{ y: -6, scale: 1.02 }}
+              style={!isMobile ? { transitionDelay: `${i * 70}ms` } : undefined}
             >
               <div className="stats__icon">{stat.icon}</div>
               <div className="stats__number">
-                {inView ? (
-                  <CountUp
-                    end={stat.number}
-                    duration={2}
-                    delay={i * 0.08}
-                    suffix={stat.suffix}
-                    preserveValue={true}
-                  />
-                ) : (
-                  <span>0{stat.suffix}</span>
-                )}
+                <AnimatedStatNumber target={stat.number} suffix={stat.suffix} active={isReady} />
               </div>
               <div className="stats__label">{stat.label}</div>
               <div className="stats__desc">{stat.desc}</div>
               <div className="stats__bar">
-                <motion.div
+                <div
                   className="stats__bar-fill"
-                  initial={{ width: 0 }}
-                  animate={inView ? { width: '100%' } : {}}
-                  transition={{ delay: i * 0.1 + 0.4, duration: 1 }}
+                  style={{ width: isReady ? '100%' : '0%' }}
                 />
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Marquee band */}
         <div className="stats__marquee">

@@ -1,5 +1,4 @@
-import React, { useRef, useEffect } from 'react'
-import { motion } from 'framer-motion'
+import React from 'react'
 import { TypeAnimation } from 'react-type-animation'
 import logoImg from '../../assets/logo-transparent.webp'
 import clientLogo1 from '../../assets/client-logo/1.webp'
@@ -17,11 +16,7 @@ const trustLogos = [
 
 const whatsappUrl = `https://wa.me/917039469780?text=${encodeURIComponent('Hi, I want to book your consultation ')}`
 
-const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
-
 const Hero = () => {
-  const videoRef = useRef(null)
-
   return (
     <section className="hero" id="hero">
       {/* Glow orbs */}
@@ -34,18 +29,8 @@ const Hero = () => {
 
       <div className="container hero__container">
         {/* Left Content */}
-        <motion.div
-          className="hero__content"
-          initial={isMobile ? false : { opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={isMobile ? { duration: 0 } : { duration: 0.9, ease: 'easeOut' }}
-        >
-          <motion.div
-            className="hero__badge"
-            initial={isMobile ? false : { opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={isMobile ? { duration: 0 } : { delay: 0.2, duration: 0.5 }}
-          >
+        <div className="hero__content">
+          <div className="hero__badge">
             <div className="hero__badge-icon-box">
               <svg
                 className="hero__badge-calendar-icon"
@@ -70,23 +55,13 @@ const Hero = () => {
             </span>
             <span className="hero__badge-divider">•</span>
             <span className="hero__badge-sub">Business Growth Agency</span>
-          </motion.div>
+          </div>
 
           <h1 className="hero__heading">
-            <motion.span
-              className="hero__heading-line"
-              initial={isMobile ? false : { opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={isMobile ? { duration: 0 } : { delay: 0.3, duration: 0.7 }}
-            >
+            <span className="hero__heading-line hero__heading-line--1">
               We Don't Just
-            </motion.span>
-            <motion.span
-              className="hero__heading-line"
-              initial={isMobile ? false : { opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={isMobile ? { duration: 0 } : { delay: 0.4, duration: 0.7 }}
-            >
+            </span>
+            <span className="hero__heading-line hero__heading-line--2">
               Create{' '}
               <TypeAnimation
                 sequence={[
@@ -104,32 +79,18 @@ const Hero = () => {
                 repeat={Infinity}
                 className="hero__heading-typed"
               />
-            </motion.span>
-            <motion.span
-              className="hero__heading-line hero__heading-line--accent"
-              initial={isMobile ? false : { opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={isMobile ? { duration: 0 } : { delay: 0.5, duration: 0.7 }}
-            >
+            </span>
+            <span className="hero__heading-line hero__heading-line--accent hero__heading-line--3">
               We{' '}
               <span className="gradient-text">Grow Your Revenue</span>
-            </motion.span>
+            </span>
           </h1>
 
-          <motion.p
-            className="hero__desc"
-            initial={isMobile ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={isMobile ? { duration: 0 } : { delay: 0.7, duration: 0.7 }}
-          >
-            We turn your business potential into powerful brands, loyal customers, and measurable growth.          </motion.p>
+          <p className="hero__desc">
+            We turn your business potential into powerful brands, loyal customers, and measurable growth.
+          </p>
 
-          <motion.div
-            className="hero__actions"
-            initial={isMobile ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={isMobile ? { duration: 0 } : { delay: 0.9, duration: 0.6 }}
-          >
+          <div className="hero__actions">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -148,15 +109,10 @@ const Hero = () => {
               </svg>
               <span>See Our Work</span>
             </a>
-          </motion.div>
+          </div>
 
           {/* Trust badges */}
-          <motion.div
-            className="hero__trust"
-            initial={isMobile ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={isMobile ? { duration: 0 } : { delay: 1.1, duration: 0.6 }}
-          >
+          <div className="hero__trust">
             <div className="hero__trust-avatars">
               {trustLogos.map((logo, index) => (
                 <div
@@ -164,7 +120,14 @@ const Hero = () => {
                   className="hero__trust-avatar"
                   style={{ zIndex: trustLogos.length - index }}
                 >
-                  <img src={logo.src} alt={logo.alt} className="hero__trust-avatar-img" decoding="async" />
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    width="68"
+                    height="68"
+                    className="hero__trust-avatar-img"
+                    decoding="async"
+                  />
                 </div>
               ))}
             </div>
@@ -172,16 +135,11 @@ const Hero = () => {
               <div className="hero__trust-stars">★★★★★</div>
               <span>Trusted by 40+ brands worldwide</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Right Visual */}
-        <motion.div
-          className="hero__visual"
-          initial={isMobile ? false : { opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={isMobile ? { duration: 0 } : { delay: 0.4, duration: 0.9, ease: 'easeOut' }}
-        >
+        <div className="hero__visual">
           {/* 3D Video mockup */}
           <div className="hero__video-card">
             <div className="hero__video-card-inner">
@@ -233,7 +191,7 @@ const Hero = () => {
           {/* Decorative rings */}
           <div className="hero__ring hero__ring--1" />
           <div className="hero__ring hero__ring--2" />
-        </motion.div>
+        </div>
       </div>
 
 
