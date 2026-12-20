@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import './CtaBanner.css'
 
-const whatsappUrl = `https://wa.me/917039469780?text=${encodeURIComponent('Hi, I want to book your consultation ')}`
+const whatsappUrl = `https://wa.me/919082574300?text=${encodeURIComponent('Hi, I want to book your consultation ')}`
 
 const CtaBanner = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 })

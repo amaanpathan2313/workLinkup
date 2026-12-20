@@ -144,7 +144,7 @@ Inject this structured data script into `index.html` to help Google display Rich
   "logo": "https://reelxmedia.com/favicon.png",
   "image": "https://reelxmedia.com/assets/og-cover.jpg",
   "description": "ReelX Media is a performance-driven video production, Instagram Reels, and social media marketing agency helping businesses scale revenue through high-impact creative campaigns.",
-  "telephone": "+917039469780",
+  "telephone": "+919082574300",
   "email": "reelxmediaofficial@gmail.com",
   "priceRange": "$$",
   "address": {
@@ -635,5 +635,5 @@ Inject this structured data script into `index.html` to help Google display Rich
 ### D. Local SEO (Mumbai & Maharashtra Advantage)
 
 - Claim and verify your **Google Business Profile (GBP)** under *"ReelX Media"*.
-- Maintain exact **NAP consistency** (Name, Address, Phone: `+91 70394 69780`, Email: `reelxmediaofficial@gmail.com`) across Google Business, Website Footer, and Instagram.
+- Maintain exact **NAP consistency** (Name, Address, Phone: `+91 90825 74300`, Email: `reelxmediaofficial@gmail.com`) across Google Business, Website Footer, and Instagram.
 - Embed schema geo-coordinates (`19.0760, 72.8777`) on the website to boost local search rankings in Mumbai, Navi Mumbai, and Thane.
